@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Stub Visualizer</title>
+  <style>
+    :root {
+      --bg: #f6f2e8;
+      --panel: #fffaf0;
+      --ink: #1f2933;
+      --muted: #5b6770;
+      --line: #d8cfc0;
+      --accent: #1d6b57;
+      --accent-soft: #d8efe7;
+      --warn: #8a4b16;
+      --warn-soft: #fde8d5;
+      --mono-bg: #f1ece1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      background:
+        radial-gradient(circle at top right, #e8f3ef 0, transparent 28%),
+        radial-gradient(circle at left center, #f8e7d3 0, transparent 24%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Yu Gothic UI", "Hiragino Sans", sans-serif;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(31, 41, 51, 0.06);
+    }
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .path {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chip.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .hero {
+      margin: 16px 0 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff, #f4fbf8);
+      border: 1px solid #dce8e3;
+    }
+    .hero-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .hero-text {
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .section {
+      padding: 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 6px 10px;
+      font-size: 14px;
+    }
+    .k {
+      color: var(--muted);
+    }
+    .candidates {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .candidate {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--mono-bg);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .meta {
+      color: var(--muted);
+    }
+    details {
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      overflow: auto;
+      border-radius: 14px;
+      background: var(--mono-bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Agent Stub Visualizer</h1>
+    <p class="lead">stub入力から最終レスポンスと判断ログを追うための簡易レポートです。</p>
+    <div class="grid">
+      
+    <section class="card">
+      <div class="head">
+        <div class="path">stubs\scenario_hint_20.json</div>
+        <span class="chip">hint</span><span class="chip">action=issue_hint</span><span class="chip">hint=zone</span>
+      </div>
+      <div class="hero">
+        <div class="hero-label">Display Text</div>
+        <div class="hero-text">ヒントです。人狼は今、水辺エリアにいます。</div>
+      </div>
+      <div class="sections">
+        <div class="section">
+          <h2>Input</h2>
+          <div class="kv">
+            <div class="k">phase</div><div>playing</div>
+            <div class="k">elapsed</div><div>20 sec</div>
+            <div class="k">zone</div><div>river</div>
+            <div class="k">head</div><div>up</div>
+            <div class="k">mouth</div><div>open</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Decision</h2>
+          <div class="kv">
+            <div class="k">progress</div><div>issue_hint_1</div>
+            <div class="k">reason</div><div>zone_hint_level_1</div>
+            <div class="k">renderer</div><div>TemplateRenderer</div>
+            <div class="k">fallback</div><div>no</div>
+            <div class="k">template</div><div>v1</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Selected Hint</h2>
+          <div class="kv">
+            <div class="k">source</div><div>zone</div>
+            <div class="k">value</div><div>river</div>
+            <div class="k">level</div><div>1</div>
+            <div class="k">template</div><div>hint.zone.river</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Candidates</h2>
+        <ul class="candidates"><li class="candidate"><span>zone: river</span><span class="meta">score 0.95</span></li>
+<li class="candidate"><span>head: up</span><span class="meta">score 0.62</span></li>
+<li class="candidate"><span>mouth: open</span><span class="meta">score 0.58</span></li></ul>
+      </div>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre>{
+  &quot;stub_path&quot;: &quot;stubs\\scenario_hint_20.json&quot;,
+  &quot;response&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;action_type&quot;: &quot;issue_hint&quot;,
+    &quot;message_type&quot;: &quot;hint&quot;,
+    &quot;display_text&quot;: &quot;ヒントです。人狼は今、水辺エリアにいます。&quot;,
+    &quot;display_style&quot;: &quot;normal_hint&quot;,
+    &quot;display_duration_sec&quot;: 5,
+    &quot;priority&quot;: &quot;normal&quot;,
+    &quot;reason&quot;: &quot;zone_hint_level_1&quot;,
+    &quot;hint&quot;: {
+      &quot;source_type&quot;: &quot;zone&quot;,
+      &quot;value&quot;: &quot;river&quot;,
+      &quot;hint_level&quot;: 1,
+      &quot;template_key&quot;: &quot;hint.zone.river&quot;,
+      &quot;score&quot;: 0.95
+    }
+  },
+  &quot;audit_record&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;phase&quot;: &quot;playing&quot;,
+    &quot;time_elapsed_sec&quot;: 20,
+    &quot;selected_hint_source&quot;: &quot;zone&quot;,
+    &quot;renderer_mode&quot;: &quot;template&quot;,
+    &quot;template_version&quot;: &quot;v1&quot;,
+    &quot;fallback_used&quot;: false,
+    &quot;context&quot;: {
+      &quot;game_state&quot;: {
+        &quot;game_id&quot;: &quot;game_001&quot;,
+        &quot;round_id&quot;: &quot;round_001&quot;,
+        &quot;phase&quot;: &quot;playing&quot;,
+        &quot;time_elapsed_sec&quot;: 20,
+        &quot;time_remaining_sec&quot;: 40,
+        &quot;wolf_player_id&quot;: &quot;p3&quot;,
+        &quot;hint_history&quot;: [],
+        &quot;wolf_state&quot;: {
+          &quot;zone&quot;: &quot;river&quot;,
+          &quot;mouth_state&quot;: &quot;open&quot;,
+          &quot;head_motion&quot;: &quot;up&quot;,
+          &quot;is_visible&quot;: true
+        }
+      },
+      &quot;issued_hint_levels&quot;: [],
+      &quot;issued_hint_types&quot;: [],
+      &quot;latest_hint&quot;: null,
+      &quot;total_hint_count&quot;: 0,
+      &quot;is_endgame&quot;: false
+    },
+    &quot;config&quot;: {
+      &quot;renderer_mode&quot;: &quot;template&quot;,
+      &quot;template_version&quot;: &quot;v1&quot;,
+      &quot;llm_enabled&quot;: false,
+      &quot;model_version&quot;: &quot;unconfigured&quot;,
+      &quot;prompt_version&quot;: &quot;v1&quot;,
+      &quot;fallback_mode&quot;: &quot;template&quot;
+    },
+    &quot;progress&quot;: {
+      &quot;stage&quot;: &quot;issue_hint_1&quot;,
+      &quot;reason&quot;: &quot;first_hint_window&quot;
+    },
+    &quot;action&quot;: {
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;hint_level&quot;: 1,
+      &quot;hint_mode&quot;: &quot;zone_first&quot;,
+      &quot;priority&quot;: &quot;normal&quot;,
+      &quot;reason&quot;: &quot;first_hint_window&quot;
+    },
+    &quot;candidates&quot;: [
+      {
+        &quot;source_type&quot;: &quot;zone&quot;,
+        &quot;value&quot;: &quot;river&quot;,
+        &quot;score&quot;: 0.95,
+        &quot;hint_level&quot;: 1
+      },
+      {
+        &quot;source_type&quot;: &quot;head&quot;,
+        &quot;value&quot;: &quot;up&quot;,
+        &quot;score&quot;: 0.62,
+        &quot;hint_level&quot;: 1
+      },
+      {
+        &quot;source_type&quot;: &quot;mouth&quot;,
+        &quot;value&quot;: &quot;open&quot;,
+        &quot;score&quot;: 0.58,
+        &quot;hint_level&quot;: 1
+      }
+    ],
+    &quot;selected_hint&quot;: {
+      &quot;source_type&quot;: &quot;zone&quot;,
+      &quot;value&quot;: &quot;river&quot;,
+      &quot;hint_level&quot;: 1,
+      &quot;template_key&quot;: &quot;hint.zone.river&quot;,
+      &quot;score&quot;: 0.95
+    },
+    &quot;display_policy&quot;: {
+      &quot;message_type&quot;: &quot;hint&quot;,
+      &quot;display_style&quot;: &quot;normal_hint&quot;,
+      &quot;display_duration_sec&quot;: 5,
+      &quot;priority&quot;: &quot;normal&quot;
+    },
+    &quot;renderer&quot;: &quot;TemplateRenderer&quot;,
+    &quot;fallback&quot;: {
+      &quot;used&quot;: false,
+      &quot;reason&quot;: null,
+      &quot;requested_renderer&quot;: &quot;TemplateRenderer&quot;,
+      &quot;final_renderer&quot;: &quot;TemplateRenderer&quot;
+    },
+    &quot;response&quot;: {
+      &quot;game_id&quot;: &quot;game_001&quot;,
+      &quot;round_id&quot;: &quot;round_001&quot;,
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;message_type&quot;: &quot;hint&quot;,
+      &quot;display_text&quot;: &quot;ヒントです。人狼は今、水辺エリアにいます。&quot;,
+      &quot;display_style&quot;: &quot;normal_hint&quot;,
+      &quot;display_duration_sec&quot;: 5,
+      &quot;priority&quot;: &quot;normal&quot;,
+      &quot;reason&quot;: &quot;zone_hint_level_1&quot;,
+      &quot;hint&quot;: {
+        &quot;source_type&quot;: &quot;zone&quot;,
+        &quot;value&quot;: &quot;river&quot;,
+        &quot;hint_level&quot;: 1,
+        &quot;template_key&quot;: &quot;hint.zone.river&quot;,
+        &quot;score&quot;: 0.95
+      }
+    }
+  }
+}</pre>
+      </details>
+    </section>
+    
+
+    <section class="card">
+      <div class="head">
+        <div class="path">stubs\scenario_hint_40.json</div>
+        <span class="chip">hint</span><span class="chip">action=issue_hint</span><span class="chip">hint=head</span>
+      </div>
+      <div class="hero">
+        <div class="hero-label">Display Text</div>
+        <div class="hero-text">ヒントです。人狼は今、上を向く動きが見えます。</div>
+      </div>
+      <div class="sections">
+        <div class="section">
+          <h2>Input</h2>
+          <div class="kv">
+            <div class="k">phase</div><div>playing</div>
+            <div class="k">elapsed</div><div>40 sec</div>
+            <div class="k">zone</div><div>river</div>
+            <div class="k">head</div><div>up</div>
+            <div class="k">mouth</div><div>open</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Decision</h2>
+          <div class="kv">
+            <div class="k">progress</div><div>issue_hint_2</div>
+            <div class="k">reason</div><div>head_hint_level_2</div>
+            <div class="k">renderer</div><div>TemplateRenderer</div>
+            <div class="k">fallback</div><div>no</div>
+            <div class="k">template</div><div>v1</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Selected Hint</h2>
+          <div class="kv">
+            <div class="k">source</div><div>head</div>
+            <div class="k">value</div><div>up</div>
+            <div class="k">level</div><div>2</div>
+            <div class="k">template</div><div>hint.head.up</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Candidates</h2>
+        <ul class="candidates"><li class="candidate"><span>zone: river</span><span class="meta">score 0.42</span></li>
+<li class="candidate"><span>head: up</span><span class="meta">score 0.84</span></li>
+<li class="candidate"><span>mouth: open</span><span class="meta">score 0.8</span></li></ul>
+      </div>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre>{
+  &quot;stub_path&quot;: &quot;stubs\\scenario_hint_40.json&quot;,
+  &quot;response&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;action_type&quot;: &quot;issue_hint&quot;,
+    &quot;message_type&quot;: &quot;hint&quot;,
+    &quot;display_text&quot;: &quot;ヒントです。人狼は今、上を向く動きが見えます。&quot;,
+    &quot;display_style&quot;: &quot;normal_hint&quot;,
+    &quot;display_duration_sec&quot;: 5,
+    &quot;priority&quot;: &quot;normal&quot;,
+    &quot;reason&quot;: &quot;head_hint_level_2&quot;,
+    &quot;hint&quot;: {
+      &quot;source_type&quot;: &quot;head&quot;,
+      &quot;value&quot;: &quot;up&quot;,
+      &quot;hint_level&quot;: 2,
+      &quot;template_key&quot;: &quot;hint.head.up&quot;,
+      &quot;score&quot;: 0.84
+    }
+  },
+  &quot;audit_record&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;phase&quot;: &quot;playing&quot;,
+    &quot;time_elapsed_sec&quot;: 40,
+    &quot;selected_hint_source&quot;: &quot;head&quot;,
+    &quot;renderer_mode&quot;: &quot;template&quot;,
+    &quot;template_version&quot;: &quot;v1&quot;,
+    &quot;fallback_used&quot;: false,
+    &quot;context&quot;: {
+      &quot;game_state&quot;: {
+        &quot;game_id&quot;: &quot;game_001&quot;,
+        &quot;round_id&quot;: &quot;round_001&quot;,
+        &quot;phase&quot;: &quot;playing&quot;,
+        &quot;time_elapsed_sec&quot;: 40,
+        &quot;time_remaining_sec&quot;: 20,
+        &quot;wolf_player_id&quot;: &quot;p3&quot;,
+        &quot;hint_history&quot;: [
+          {
+            &quot;hint_type&quot;: &quot;zone&quot;,
+            &quot;hint_level&quot;: 1
+          }
+        ],
+        &quot;wolf_state&quot;: {
+          &quot;zone&quot;: &quot;river&quot;,
+          &quot;mouth_state&quot;: &quot;open&quot;,
+          &quot;head_motion&quot;: &quot;up&quot;,
+          &quot;is_visible&quot;: true
+        }
+      },
+      &quot;issued_hint_levels&quot;: [
+        1
+      ],
+      &quot;issued_hint_types&quot;: [
+        &quot;zone&quot;
+      ],
+      &quot;latest_hint&quot;: {
+        &quot;hint_type&quot;: &quot;zone&quot;,
+        &quot;hint_level&quot;: 1
+      },
+      &quot;total_hint_count&quot;: 1,
+      &quot;is_endgame&quot;: false
+    },
+    &quot;config&quot;: {
+      &quot;renderer_mode&quot;: &quot;template&quot;,
+      &quot;template_version&quot;: &quot;v1&quot;,
+      &quot;llm_enabled&quot;: false,
+      &quot;model_version&quot;: &quot;unconfigured&quot;,
+      &quot;prompt_version&quot;: &quot;v1&quot;,
+      &quot;fallback_mode&quot;: &quot;template&quot;
+    },
+    &quot;progress&quot;: {
+      &quot;stage&quot;: &quot;issue_hint_2&quot;,
+      &quot;reason&quot;: &quot;second_hint_window&quot;
+    },
+    &quot;action&quot;: {
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;hint_level&quot;: 2,
+      &quot;hint_mode&quot;: &quot;motion_focus&quot;,
+      &quot;priority&quot;: &quot;normal&quot;,
+      &quot;reason&quot;: &quot;second_hint_window&quot;
+    },
+    &quot;candidates&quot;: [
+      {
+        &quot;source_type&quot;: &quot;zone&quot;,
+        &quot;value&quot;: &quot;river&quot;,
+        &quot;score&quot;: 0.42,
+        &quot;hint_level&quot;: 2
+      },
+      {
+        &quot;source_type&quot;: &quot;head&quot;,
+        &quot;value&quot;: &quot;up&quot;,
+        &quot;score&quot;: 0.84,
+        &quot;hint_level&quot;: 2
+      },
+      {
+        &quot;source_type&quot;: &quot;mouth&quot;,
+        &quot;value&quot;: &quot;open&quot;,
+        &quot;score&quot;: 0.8,
+        &quot;hint_level&quot;: 2
+      }
+    ],
+    &quot;selected_hint&quot;: {
+      &quot;source_type&quot;: &quot;head&quot;,
+      &quot;value&quot;: &quot;up&quot;,
+      &quot;hint_level&quot;: 2,
+      &quot;template_key&quot;: &quot;hint.head.up&quot;,
+      &quot;score&quot;: 0.84
+    },
+    &quot;display_policy&quot;: {
+      &quot;message_type&quot;: &quot;hint&quot;,
+      &quot;display_style&quot;: &quot;normal_hint&quot;,
+      &quot;display_duration_sec&quot;: 5,
+      &quot;priority&quot;: &quot;normal&quot;
+    },
+    &quot;renderer&quot;: &quot;TemplateRenderer&quot;,
+    &quot;fallback&quot;: {
+      &quot;used&quot;: false,
+      &quot;reason&quot;: null,
+      &quot;requested_renderer&quot;: &quot;TemplateRenderer&quot;,
+      &quot;final_renderer&quot;: &quot;TemplateRenderer&quot;
+    },
+    &quot;response&quot;: {
+      &quot;game_id&quot;: &quot;game_001&quot;,
+      &quot;round_id&quot;: &quot;round_001&quot;,
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;message_type&quot;: &quot;hint&quot;,
+      &quot;display_text&quot;: &quot;ヒントです。人狼は今、上を向く動きが見えます。&quot;,
+      &quot;display_style&quot;: &quot;normal_hint&quot;,
+      &quot;display_duration_sec&quot;: 5,
+      &quot;priority&quot;: &quot;normal&quot;,
+      &quot;reason&quot;: &quot;head_hint_level_2&quot;,
+      &quot;hint&quot;: {
+        &quot;source_type&quot;: &quot;head&quot;,
+        &quot;value&quot;: &quot;up&quot;,
+        &quot;hint_level&quot;: 2,
+        &quot;template_key&quot;: &quot;hint.head.up&quot;,
+        &quot;score&quot;: 0.84
+      }
+    }
+  }
+}</pre>
+      </details>
+    </section>
+    
+
+    <section class="card">
+      <div class="head">
+        <div class="path">stubs\scenario_strong_55.json</div>
+        <span class="chip">strong_hint</span><span class="chip">action=issue_hint</span><span class="chip">hint=mouth</span>
+      </div>
+      <div class="hero">
+        <div class="hero-label">Display Text</div>
+        <div class="hero-text">強ヒントです。人狼は今、口を閉じるしぐさがはっきり出ています。</div>
+      </div>
+      <div class="sections">
+        <div class="section">
+          <h2>Input</h2>
+          <div class="kv">
+            <div class="k">phase</div><div>playing</div>
+            <div class="k">elapsed</div><div>55 sec</div>
+            <div class="k">zone</div><div>plaza</div>
+            <div class="k">head</div><div>left</div>
+            <div class="k">mouth</div><div>closed</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Decision</h2>
+          <div class="kv">
+            <div class="k">progress</div><div>issue_strong_hint</div>
+            <div class="k">reason</div><div>mouth_hint_level_3</div>
+            <div class="k">renderer</div><div>TemplateRenderer</div>
+            <div class="k">fallback</div><div>no</div>
+            <div class="k">template</div><div>v1</div>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Selected Hint</h2>
+          <div class="kv">
+            <div class="k">source</div><div>mouth</div>
+            <div class="k">value</div><div>closed</div>
+            <div class="k">level</div><div>3</div>
+            <div class="k">template</div><div>strong.mouth.closed</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Candidates</h2>
+        <ul class="candidates"><li class="candidate"><span>zone: plaza</span><span class="meta">score 0.55</span></li>
+<li class="candidate"><span>head: left</span><span class="meta">score 0.9</span></li>
+<li class="candidate"><span>mouth: closed</span><span class="meta">score 0.86</span></li></ul>
+      </div>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre>{
+  &quot;stub_path&quot;: &quot;stubs\\scenario_strong_55.json&quot;,
+  &quot;response&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;action_type&quot;: &quot;issue_hint&quot;,
+    &quot;message_type&quot;: &quot;strong_hint&quot;,
+    &quot;display_text&quot;: &quot;強ヒントです。人狼は今、口を閉じるしぐさがはっきり出ています。&quot;,
+    &quot;display_style&quot;: &quot;highlight&quot;,
+    &quot;display_duration_sec&quot;: 6,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;mouth_hint_level_3&quot;,
+    &quot;hint&quot;: {
+      &quot;source_type&quot;: &quot;mouth&quot;,
+      &quot;value&quot;: &quot;closed&quot;,
+      &quot;hint_level&quot;: 3,
+      &quot;template_key&quot;: &quot;strong.mouth.closed&quot;,
+      &quot;score&quot;: 0.86
+    }
+  },
+  &quot;audit_record&quot;: {
+    &quot;game_id&quot;: &quot;game_001&quot;,
+    &quot;round_id&quot;: &quot;round_001&quot;,
+    &quot;phase&quot;: &quot;playing&quot;,
+    &quot;time_elapsed_sec&quot;: 55,
+    &quot;selected_hint_source&quot;: &quot;mouth&quot;,
+    &quot;renderer_mode&quot;: &quot;template&quot;,
+    &quot;template_version&quot;: &quot;v1&quot;,
+    &quot;fallback_used&quot;: false,
+    &quot;context&quot;: {
+      &quot;game_state&quot;: {
+        &quot;game_id&quot;: &quot;game_001&quot;,
+        &quot;round_id&quot;: &quot;round_001&quot;,
+        &quot;phase&quot;: &quot;playing&quot;,
+        &quot;time_elapsed_sec&quot;: 55,
+        &quot;time_remaining_sec&quot;: 5,
+        &quot;wolf_player_id&quot;: &quot;p3&quot;,
+        &quot;hint_history&quot;: [
+          {
+            &quot;hint_type&quot;: &quot;zone&quot;,
+            &quot;hint_level&quot;: 1
+          },
+          {
+            &quot;hint_type&quot;: &quot;head&quot;,
+            &quot;hint_level&quot;: 2
+          }
+        ],
+        &quot;wolf_state&quot;: {
+          &quot;zone&quot;: &quot;plaza&quot;,
+          &quot;mouth_state&quot;: &quot;closed&quot;,
+          &quot;head_motion&quot;: &quot;left&quot;,
+          &quot;is_visible&quot;: true
+        }
+      },
+      &quot;issued_hint_levels&quot;: [
+        1,
+        2
+      ],
+      &quot;issued_hint_types&quot;: [
+        &quot;head&quot;,
+        &quot;zone&quot;
+      ],
+      &quot;latest_hint&quot;: {
+        &quot;hint_type&quot;: &quot;head&quot;,
+        &quot;hint_level&quot;: 2
+      },
+      &quot;total_hint_count&quot;: 2,
+      &quot;is_endgame&quot;: true
+    },
+    &quot;config&quot;: {
+      &quot;renderer_mode&quot;: &quot;template&quot;,
+      &quot;template_version&quot;: &quot;v1&quot;,
+      &quot;llm_enabled&quot;: false,
+      &quot;model_version&quot;: &quot;unconfigured&quot;,
+      &quot;prompt_version&quot;: &quot;v1&quot;,
+      &quot;fallback_mode&quot;: &quot;template&quot;
+    },
+    &quot;progress&quot;: {
+      &quot;stage&quot;: &quot;issue_strong_hint&quot;,
+      &quot;reason&quot;: &quot;strong_hint_window&quot;
+    },
+    &quot;action&quot;: {
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;hint_level&quot;: 3,
+      &quot;hint_mode&quot;: &quot;strongest_available&quot;,
+      &quot;priority&quot;: &quot;high&quot;,
+      &quot;reason&quot;: &quot;strong_hint_window&quot;
+    },
+    &quot;candidates&quot;: [
+      {
+        &quot;source_type&quot;: &quot;zone&quot;,
+        &quot;value&quot;: &quot;plaza&quot;,
+        &quot;score&quot;: 0.55,
+        &quot;hint_level&quot;: 3
+      },
+      {
+        &quot;source_type&quot;: &quot;head&quot;,
+        &quot;value&quot;: &quot;left&quot;,
+        &quot;score&quot;: 0.9,
+        &quot;hint_level&quot;: 3
+      },
+      {
+        &quot;source_type&quot;: &quot;mouth&quot;,
+        &quot;value&quot;: &quot;closed&quot;,
+        &quot;score&quot;: 0.86,
+        &quot;hint_level&quot;: 3
+      }
+    ],
+    &quot;selected_hint&quot;: {
+      &quot;source_type&quot;: &quot;mouth&quot;,
+      &quot;value&quot;: &quot;closed&quot;,
+      &quot;hint_level&quot;: 3,
+      &quot;template_key&quot;: &quot;strong.mouth.closed&quot;,
+      &quot;score&quot;: 0.86
+    },
+    &quot;display_policy&quot;: {
+      &quot;message_type&quot;: &quot;strong_hint&quot;,
+      &quot;display_style&quot;: &quot;highlight&quot;,
+      &quot;display_duration_sec&quot;: 6,
+      &quot;priority&quot;: &quot;high&quot;
+    },
+    &quot;renderer&quot;: &quot;TemplateRenderer&quot;,
+    &quot;fallback&quot;: {
+      &quot;used&quot;: false,
+      &quot;reason&quot;: null,
+      &quot;requested_renderer&quot;: &quot;TemplateRenderer&quot;,
+      &quot;final_renderer&quot;: &quot;TemplateRenderer&quot;
+    },
+    &quot;response&quot;: {
+      &quot;game_id&quot;: &quot;game_001&quot;,
+      &quot;round_id&quot;: &quot;round_001&quot;,
+      &quot;action_type&quot;: &quot;issue_hint&quot;,
+      &quot;message_type&quot;: &quot;strong_hint&quot;,
+      &quot;display_text&quot;: &quot;強ヒントです。人狼は今、口を閉じるしぐさがはっきり出ています。&quot;,
+      &quot;display_style&quot;: &quot;highlight&quot;,
+      &quot;display_duration_sec&quot;: 6,
+      &quot;priority&quot;: &quot;high&quot;,
+      &quot;reason&quot;: &quot;mouth_hint_level_3&quot;,
+      &quot;hint&quot;: {
+        &quot;source_type&quot;: &quot;mouth&quot;,
+        &quot;value&quot;: &quot;closed&quot;,
+        &quot;hint_level&quot;: 3,
+        &quot;template_key&quot;: &quot;strong.mouth.closed&quot;,
+        &quot;score&quot;: 0.86
+      }
+    }
+  }
+}</pre>
+      </details>
+    </section>
+    
+    </div>
+  </div>
+</body>
+</html>

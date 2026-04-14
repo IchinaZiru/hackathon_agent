@@ -1,0 +1,24 @@
+{
+  "game_id": "game_001",
+  "round_id": "round_001",
+  "phase": "playing",
+  "time_elapsed_sec": 55,
+  "time_remaining_sec": 5,
+  "wolf_player_id": "p3",
+  "hint_history": [
+    {
+      "hint_type": "zone",
+      "hint_level": 1
+    },
+    {
+      "hint_type": "head",
+      "hint_level": 2
+    }
+  ],
+  "wolf_state": {
+    "zone": "plaza",
+    "mouth_state": "closed",
+    "head_motion": "left",
+    "is_visible": true
+  }
+}
